@@ -9,7 +9,7 @@ import {
     Center,
 } from '@mantine/core';
 
-import { useState, useRef, useEffect } from 'react';
+import { Fragment, useState, useRef, useEffect } from 'react';
 
 import {
     convertDateToDateInput,
@@ -127,11 +127,17 @@ const QuantityDayComponent = () => {
     }, []);
 
     const onStartDateChanged = (e: any) => {
-        setStartDate(new Date(e.currentTarget.value));
+        const date = new Date(e.currentTarget.value);
+        if (!isNaN(date.getTime())) {
+            setStartDate(date);
+        }
     };
 
     const onEndDateChanged = (e: any) => {
-        setEndDate(new Date(e.currentTarget.value));
+        const date = new Date(e.currentTarget.value);
+        if (!isNaN(date.getTime())) {
+            setEndDate(date);
+        }
     };
 
     const onChoiceSiteChanged = (e: any) => {
@@ -299,7 +305,7 @@ const QuantityDayComponent = () => {
                 );
 
                 contentChannel.push(
-                    <>
+                    <Fragment key={uuid()}>
                         {isPressureChannel && (
                             <Table.Th colSpan={3} key={uuid()}>
                                 <Center>
@@ -328,11 +334,11 @@ const QuantityDayComponent = () => {
                                 </Center>
                             </Table.Th>
                         )}
-                    </>,
+                    </Fragment>,
                 );
 
                 contentUnit.push(
-                    <>
+                    <Fragment key={uuid()}>
                         {isPressureChannel && (
                             <>
                                 <Table.Th key={uuid()}>
@@ -386,13 +392,13 @@ const QuantityDayComponent = () => {
                                 </Center>
                             </Table.Th>
                         )}
-                    </>,
+                    </Fragment>,
                 );
             }
         }
 
         content.push(
-            <>
+            <Fragment key={uuid()}>
                 <Table.Tr>
                     <Table.Th colSpan={totalMerger}>
                         <Center>
@@ -430,7 +436,7 @@ const QuantityDayComponent = () => {
                     {contentChannel}
                 </Table.Tr>
                 <Table.Tr>{contentUnit}</Table.Tr>
-            </>,
+            </Fragment>,
         );
 
         //@ts-ignore
@@ -441,17 +447,16 @@ const QuantityDayComponent = () => {
         const content = [];
 
         for (let i = 0; i < data.length; i++) {
+            const row = data[i].data[index];
             content.push(
-                <>
+                <Fragment key={uuid()}>
                     {isPressureChannel && (
                         <>
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].MinPressure
-                                            ? data[i].data[
-                                                  index
-                                              ].MinPressure.toFixed(2)
+                                        {row?.MinPressure
+                                            ? row.MinPressure.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -459,10 +464,8 @@ const QuantityDayComponent = () => {
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].MaxPressure
-                                            ? data[i].data[
-                                                  index
-                                              ].MaxPressure.toFixed(2)
+                                        {row?.MaxPressure
+                                            ? row.MaxPressure.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -470,10 +473,8 @@ const QuantityDayComponent = () => {
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].AvgPressure
-                                            ? data[i].data[
-                                                  index
-                                              ].AvgPressure.toFixed(2)
+                                        {row?.AvgPressure
+                                            ? row.AvgPressure.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -485,10 +486,8 @@ const QuantityDayComponent = () => {
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].MinFlow
-                                            ? data[i].data[
-                                                  index
-                                              ].MinFlow.toFixed(2)
+                                        {row?.MinFlow
+                                            ? row.MinFlow.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -496,10 +495,8 @@ const QuantityDayComponent = () => {
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].MaxFlow
-                                            ? data[i].data[
-                                                  index
-                                              ].MaxFlow.toFixed(2)
+                                        {row?.MaxFlow
+                                            ? row.MaxFlow.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -507,10 +504,8 @@ const QuantityDayComponent = () => {
                             <Table.Td key={uuid()}>
                                 <Center>
                                     <Text>
-                                        {data[i].data[index].AvgFlow
-                                            ? data[i].data[
-                                                  index
-                                              ].AvgFlow.toFixed(2)
+                                        {row?.AvgFlow
+                                            ? row.AvgFlow.toFixed(2)
                                             : ''}
                                     </Text>
                                 </Center>
@@ -521,10 +516,8 @@ const QuantityDayComponent = () => {
                         <Table.Td key={uuid()}>
                             <Center>
                                 <Text>
-                                    {data[i].data[index].Quantity
-                                        ? data[i].data[index].Quantity.toFixed(
-                                              2,
-                                          )
+                                    {row?.Quantity
+                                        ? row.Quantity.toFixed(2)
                                         : ''}
                                 </Text>
                             </Center>
@@ -534,14 +527,14 @@ const QuantityDayComponent = () => {
                         <Table.Td key={uuid()}>
                             <Center>
                                 <Text>
-                                    {data[i].data[index].Index
-                                        ? data[i].data[index].Index.toFixed(2)
+                                    {row?.Index
+                                        ? row.Index.toFixed(2)
                                         : ''}
                                 </Text>
                             </Center>
                         </Table.Td>
                     )}
-                </>,
+                </Fragment>,
             );
         }
 
@@ -550,6 +543,10 @@ const QuantityDayComponent = () => {
 
     const renderBody = (data: any) => {
         setContentTable(null);
+
+        if (!data || data.length === 0) {
+            return;
+        }
 
         const content = [];
 
@@ -604,7 +601,7 @@ const QuantityDayComponent = () => {
             }
         }
         const totalContent = (
-            <Table.Tr>
+            <Table.Tr key="total">
                 <Table.Td style={{ background: '#3498db' }}>
                     <Center>
                         <Text fw="bold">Tổng sản lượng</Text>

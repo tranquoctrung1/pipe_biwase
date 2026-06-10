@@ -230,7 +230,11 @@ export const convertDateToDateInput = (time: Date) => {
     if (time !== null && time !== undefined) {
         const date = new Date(time);
 
-        const year = date.getFullYear();
+        if (isNaN(date.getTime())) {
+            return '';
+        }
+
+        const year = date.getFullYear().toString().padStart(4, '0');
 
         const month =
             date.getMonth() + 1 >= 10

@@ -21,6 +21,7 @@ const QuantityMNResolver = require('./QuantityNM.resolver');
 const BranchResolver = require('./Branch.resolver');
 const ListPointBranchResolver = require('./ListPointBranch.resolver');
 const LostBranchResolver = require('./LostBranch.resolver');
+const QuantitySiteResolver = require('./QuantitySite.resolver');
 
 const NestedResolver = require('./Nested.resolver');
 
@@ -49,6 +50,7 @@ module.exports = {
         ...BranchResolver.Query,
         ...ListPointBranchResolver.Query,
         ...LostBranchResolver.Query,
+        ...QuantitySiteResolver.Query,
     },
     Mutation: {
         ...SiteResolver.Mutation,
