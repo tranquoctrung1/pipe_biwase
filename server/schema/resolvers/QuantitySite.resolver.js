@@ -109,7 +109,7 @@ const getIndexAt = async (channel, time) => {
     );
 
     if (found !== undefined && found.length > 0) {
-        return found[0].Value;
+        return found[0].ValueMeter;
     }
 
     return null;
