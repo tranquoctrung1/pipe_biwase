@@ -44,6 +44,7 @@ const mockdata = [
         icon: IconFile,
         initiallyOpened: false,
         links: [
+            { label: 'Sản lượng', link: '/quantity' },
             { label: 'Sản lượng trạm II', link: '/quantitytb' },
             { label: 'Sản lượng nước thô', link: '/quantitynt' },
             { label: 'Sản lượng phân tích nước thô', link: '/quantityntsx' },
@@ -69,7 +70,6 @@ const mockdataForStaff = [
         initiallyOpened: false,
         links: [
             { label: 'Sản lượng', link: '/manual' },
-            { label: 'Lịch sử', link: '/history' },
             { label: 'Chỉ số', link: '/index' },
         ],
     },
@@ -78,7 +78,6 @@ const mockdataForStaff = [
         icon: IconFile,
         initiallyOpened: false,
         links: [
-            { label: 'Bảng dữ liệu', link: '/data' },
             { label: 'Sản lượng', link: '/quantity' },
             { label: 'Sản lượng trạm II', link: '/quantitytb' },
             { label: 'Sản lượng nước thô', link: '/quantitynt' },

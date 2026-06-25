@@ -815,7 +815,13 @@ const MapPage = () => {
             ---------------------------------------------------------------- */}
 
             {/* Channel chart modal */}
-            <Modal isOpen={modal} toggle={closeModal} centered size="xl">
+            <Modal
+                isOpen={modal}
+                toggle={closeModal}
+                centered
+                size="xl"
+                zIndex={100000}
+            >
                 <ModalHeader toggle={closeModal}>
                     Biểu đồ {currentSite?.Location}
                 </ModalHeader>
@@ -841,6 +847,7 @@ const MapPage = () => {
                 toggle={closeModalChartSite}
                 centered
                 size="xl"
+                zIndex={100000}
             >
                 <ModalHeader toggle={closeModalChartSite}>
                     Biểu đồ {currentSite?.Location}
@@ -871,6 +878,7 @@ const MapPage = () => {
                 toggle={closeModalChartLostWater}
                 centered
                 size="lg"
+                zIndex={100000}
             >
                 <ModalHeader toggle={closeModalChartLostWater}>
                     Biểu đồ dữ liệu

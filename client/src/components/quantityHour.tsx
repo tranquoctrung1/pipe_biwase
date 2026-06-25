@@ -25,6 +25,8 @@ import { useSelector } from 'react-redux';
 
 import { CurrentSiteReportState } from '../features/currentSiteReport';
 
+import { sortByFixedSiteOrder } from '../utils/siteOrder';
+
 import * as XLSX from 'xlsx';
 
 import uuid from 'react-uuid';
@@ -616,8 +618,15 @@ const QuantityHourComponent = () => {
     };
 
     const renderTable = (data: any) => {
-        renderHeader(data);
-        renderBody(data);
+        const sorted = sortByFixedSiteOrder(data, (item: any) => {
+            //@ts-ignore
+            const findSite = siteData.find((el) => el.SiteId === item.siteid);
+            //@ts-ignore
+            return findSite?.Location;
+        });
+
+        renderHeader(sorted);
+        renderBody(sorted);
     };
 
     const onExportExcelClicked = () => {

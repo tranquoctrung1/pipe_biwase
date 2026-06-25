@@ -1,4 +1,5 @@
 import { Grid, Button, Flex, Text, LoadingOverlay, Box } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts';
 import Swal from 'sweetalert2';
@@ -50,6 +51,7 @@ const ChartModalECharts = memo(
         const [latestData, setLatestData] = useState('');
         const [visible, setVisible] = useState(false);
         const [disableButton, setDisableButton] = useState(false);
+        const isMobile = useMediaQuery('(max-width: 48em)');
 
         const chartRef = useRef<HTMLDivElement>(null);
         const chartInstance = useRef<echarts.ECharts | null>(null);
@@ -315,27 +317,46 @@ const ChartModalECharts = memo(
                 <Grid.Col span={{ base: 12 }}>
                     <Flex justify="center" gap="sm" align="center">
                         {[
-                            { label: 'Xem 12 giờ', handler: onView12hClicked },
-                            { label: 'Xem 1 ngày', handler: onView1DayClicked },
-                            { label: 'Xem 3 ngày', handler: onView3DayClicked },
+                            {
+                                label: 'Xem 12 giờ',
+                                short: '12h',
+                                handler: onView12hClicked,
+                            },
+                            {
+                                label: 'Xem 1 ngày',
+                                short: '1d',
+                                handler: onView1DayClicked,
+                            },
+                            {
+                                label: 'Xem 3 ngày',
+                                short: '3d',
+                                handler: onView3DayClicked,
+                            },
                             {
                                 label: 'Xem 1 tuần',
+                                short: '1w',
                                 handler: onView1WeekClicked,
                             },
                             {
                                 label: 'Xem 1 tháng',
+                                short: '1M',
                                 handler: onView1MonthClicked,
                             },
-                            { label: 'Xem 1 năm', handler: onView1YearClicked },
-                        ].map(({ label, handler }) => (
+                            {
+                                label: 'Xem 1 năm',
+                                short: '1y',
+                                handler: onView1YearClicked,
+                            },
+                        ].map(({ label, short, handler }) => (
                             <Button
                                 key={label}
                                 color="green"
                                 variant="filled"
                                 disabled={disableButton}
                                 onClick={handler}
+                                px={isMobile ? 'xs' : undefined}
                             >
-                                {label}
+                                {isMobile ? short : label}
                             </Button>
                         ))}
                     </Flex>

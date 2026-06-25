@@ -16,6 +16,7 @@ import QuantityTBPage from './pages/quantityTB';
 import QuantityNTPage from './pages/quantitynt';
 import IndexManualPage from './pages';
 import QuantityNTSXPage from './pages/quantityntsx';
+import QuantityPage from './pages/quantity';
 import BranchPage from './pages/branch';
 import BranchPermissionPage from './pages/branchPermission';
 import LostBranchPage from './pages/lostBranch';
@@ -72,6 +73,10 @@ function App() {
                 {
                     path: '/quantityntsx',
                     element: <QuantityNTSXPage />,
+                },
+                {
+                    path: '/quantity',
+                    element: <QuantityPage />,
                 },
                 {
                     path: '/index',

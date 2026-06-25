@@ -2,9 +2,13 @@
     height: 90vh;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 48em) {
     .leaflet-container {
-        height: 75vh;
+        /* Fill viewport minus header + AppShell/content padding.
+           dvh handles mobile browser chrome collapse; vh is the fallback. */
+        height: calc(100vh - 140px);
+        height: calc(100dvh - 140px);
+        min-height: 320px;
     }
 }
 

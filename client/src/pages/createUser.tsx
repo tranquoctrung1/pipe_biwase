@@ -67,7 +67,22 @@ const CreateUserPage = () => {
                 if (res?.data?.GetRoles) {
                     const temp = [];
 
+                    // Bỏ dấu + l/c để so khớp không phụ thuộc dấu tiếng Việt
+                    const normalize = (s: string) =>
+                        s
+                            .normalize('NFD')
+                            .replace(/[̀-ͯ]/g, '')
+                            .toLowerCase();
+
                     for (const item of res.data.GetRoles) {
+                        // Bỏ quyền "khách hàng" khỏi danh sách
+                        if (
+                            item?.Description &&
+                            normalize(item.Description).includes('khach hang')
+                        ) {
+                            continue;
+                        }
+
                         const obj = {
                             value: item?.Role,
                             label: item?.Description,
